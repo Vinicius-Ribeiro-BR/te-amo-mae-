@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coração da Mamãe ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    touch-action:none;
+
+    background:
+    radial-gradient(circle at top,#ffd6e7,#ff9ebb,#ff6b9d);
+}
+
+.game{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* FUNDO */
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#ffffff30;
+    border-radius:50%;
+    filter:blur(100px);
+    animation:float 8s infinite alternate;
+}
+
+.glow2{
+    right:-100px;
+    bottom:-100px;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(-40px);
+    }
+}
+
+/* TÍTULO */
+
+.title{
+    position:absolute;
+    top:25px;
+    width:100%;
+    text-align:center;
+    z-index:10;
+}
+
+.title h1{
+    color:white;
+    font-size:55px;
+    text-shadow:0 0 25px rgba(255,255,255,.5);
+}
+
+.title p{
+    color:white;
+    opacity:.9;
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* SCORE */
+
+.score{
+    position:absolute;
+    top:140px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:30px;
+    font-weight:600;
+    z-index:10;
+}
+
+/* PLAYER */
+
+.player{
+    position:absolute;
+    bottom:90px;
+    left:50%;
+    transform:translateX(-50%);
+    width:140px;
+    height:70px;
+
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(12px);
+
+    border:2px solid rgba(255,255,255,.3);
+
+    border-radius:25px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:50px;
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.4),
+    0 10px 30px rgba(0,0,0,.2);
+
+    z-index:20;
+}
+
+/* HEART */
+
+.heart{
+    position:absolute;
+    font-size:42px;
+    animation:fall linear forwards;
+    filter:drop-shadow(0 0 10px #fff);
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-100px) scale(.8);
+    }
+
+    to{
+        transform:translateY(120vh) scale(1.2);
+    }
+
+}
+
+/* MENSAGEM */
+
+.message{
+    position:absolute;
+    top:190px;
+    width:100%;
+    text-align:center;
+
+    font-size:30px;
+    font-weight:700;
+    color:white;
+
+    opacity:0;
+    transition:.5s;
+
+    text-shadow:0 0 15px rgba(255,255,255,.6);
+
+    z-index:20;
+}
+
+/* FINAL */
+
+.final{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(180deg,#fff0f5,#ffd3e3);
+
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:30px;
+
+    z-index:200;
+
+    overflow:auto;
+}
+
+.final h2{
+    color:#ff4f81;
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.final p{
+    color:#444;
+    font-size:25px;
+    max-width:850px;
+    line-height:1.8;
+}
+
+/* FOTO */
+
+.foto{
+    width:270px;
+    height:270px;
+
+    object-fit:cover;
+
+    border-radius:30px;
+
+    margin-top:35px;
+
+    border:6px solid white;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.2),
+    0 0 25px rgba(255,255,255,.5);
+}
+
+/* BOTÃO */
+
+button{
+    margin-top:35px;
+
+    border:none;
+
+    background:#ff4f81;
+    color:white;
+
+    padding:18px 45px;
+
+    border-radius:18px;
+
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(255,79,129,.4);
+}
+
+button:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+/* FLORES */
+
+.flower{
+    position:absolute;
+    font-size:26px;
+    opacity:.8;
+    animation:flowerFall linear infinite;
+}
+
+@keyframes flowerFall{
+
+    from{
+        transform:
+        translateY(-100px)
+        rotate(0deg);
+    }
+
+    to{
+        transform:
+        translateY(120vh)
+        rotate(360deg);
+    }
+}
+
+/* TELA INICIAL */
+
+.start{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(180deg,#ff9ebb,#ff6b9d);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:30px;
+
+    z-index:500;
+}
+
+.start h1{
+    color:white;
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.start p{
+    color:white;
+    max-width:700px;
+    font-size:24px;
+    line-height:1.8;
+}
+
+.start .mini{
+    margin-top:25px;
+    font-size:20px;
+    opacity:.9;
+}
+
+.instructions{
+    margin-top:35px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:25px;
+}
+
+.instructions h3{
+    color:white;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.instructions p{
+    font-size:20px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:700px){
+
+    .player{
+        bottom:120px;
+        width:110px;
+        height:60px;
+        font-size:40px;
+    }
+
+    .start{
+        padding:20px;
+        justify-content:flex-start;
+        overflow:auto;
+    }
+
+    .start h1{
+        font-size:42px;
+        margin-top:40px;
+    }
+
+    .start p{
+        font-size:18px;
+    }
+
+    .instructions{
+        margin-top:20px;
+        padding:18px;
+    }
+
+    .instructions h3{
+        font-size:22px;
+    }
+
+    .instructions p{
+        font-size:16px;
+    }
+
+    .mini{
+        font-size:15px;
+    }
+
+    .start button{
+        margin-top:25px;
+        margin-bottom:30px;
+        width:100%;
+        max-width:300px;
+    }
+
+    .title h1{
+        font-size:32px;
+    }
+
+    .title p{
+        font-size:15px;
+    }
+
+    .score{
+        top:105px;
+        font-size:20px;
+    }
+
+    .message{
+        top:150px;
+        font-size:18px;
+        padding:10px;
+    }
+
+    .final{
+        padding-top:60px;
+        padding-bottom:60px;
+    }
+
+    .final h2{
+        font-size:38px;
+    }
+
+    .final p{
+        font-size:18px;
+    }
+
+    .foto{
+        width:200px;
+        height:200px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<div class="game">
+
+    <div class="glow"></div>
+    <div class="glow glow2"></div>
+
+    <!-- TELA INICIAL -->
+
+    <div class="start" id="startScreen">
+
+        <h1>❤️ Coração da Mamãe ❤️</h1>
+
+        <p>
+            Um joguinho especial feito com muito amor 💖
+        </p>
+
+        <div class="instructions">
+
+            <h3>Como jogar 🌸</h3>
+
+            <p>
+                Pegue os corações usando a cestinha 🧺💖<br><br>
+                Arraste o dedo na tela para mover ❤️
+            </p>
+
+        </div>
+
+        <div class="mini">
+            Cada coração revela uma mensagem especial ❤️
+        </div>
+
+        <button onclick="startGame()">
+            Começar
+        </button>
+
+    </div>
+
+    <!-- GAME -->
+
+    <div class="title">
+        <h1>❤️ Coração da Mamãe ❤️</h1>
+        <p>Você merece todo amor do mundo 🌸</p>
+    </div>
+
+    <div class="score">
+        Pontos: <span id="score">0</span>/20
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="player" id="player">
+        🧺
+    </div>
+
+    <!-- FINAL -->
+
+    <div class="final" id="final">
+
+        <h2>💖 Feliz Dia das Mães 💖</h2>
+
+        <p>
+            Você venceu meu coração todos os dias ❤️<br><br>
+
+            Obrigado mãe por tudo que a senhora fez e faz por mim.<br><br>
+
+            Eu sei que nem sempre sou o melhor filho do mundo,
+            mas todos os dias eu tento dar orgulho para a senhora 🌸<br><br>
+
+            A sua força, coragem e jeito de nunca desistir me inspiram muito.
+            A senhora me mostrou que é possível sair de baixo,
+            vencer na vida e continuar sendo uma pessoa incrível 💖<br><br>
+
+            Eu amo seu carinho,
+            seus conselhos,
+            seu abraço
+            e principalmente o amor que a senhora sempre me deu ❤️<br><br>
+
+            Você é a pessoa mais importante da minha vida ✨<br><br>
+
+            Feliz Dia das Mães 🌷
+        </p>
+
+        <img src="https://scontent.faru4-2.fna.fbcdn.net/v/t1.15752-9/687390242_2176190276306559_4676599877518510743_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=110&ccb=1-7&_nc_sid=9f807c&_nc_ohc=ECeTNszHSq4Q7kNvwF6B15j&_nc_oc=AdrJgOa4d9kBzoCEudaQvqlJ2sIUdJFNE9xTay3P2uTIVNf43jL77SF7uuD0p9vK4wY&_nc_zt=23&_nc_ht=scontent.faru4-2.fna&_nc_ss=7b6a8&oh=03_Q7cD5QHfX-h275qn5RwuMk_M_NdAHKdesxGSGkjEmuIN_OhCTQ&oe=6A271608" class="foto">
+
+        <button onclick="location.reload()">
+            Jogar Novamente
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const player = document.getElementById("player");
+const game = document.querySelector(".game");
+const scoreText = document.getElementById("score");
+const finalScreen = document.getElementById("final");
+const message = document.getElementById("message");
+
+let playerX = window.innerWidth / 2 - 70;
+let score = 0;
+let gameStarted = false;
+
+const messages = [
+
+"Você é minha heroína 💖",
+"Obrigado por tudo 🌸",
+"Te amo mãe ❤️",
+"Seu abraço é meu lar 🥹",
+"Você ilumina minha vida ✨",
+"A melhor mãe do mundo 🌹",
+"Você é meu porto seguro 💕",
+"Obrigado por nunca desistir de mim ❤️"
+
+];
+
+function startGame(){
+
+    document.getElementById("startScreen")
+    .style.display = "none";
+
+    gameStarted = true;
+
+    const musica = document.getElementById("musica");
+
+    musica.volume = 0.2;
+
+    musica.play();
+
+}
+
+/* MOVIMENTO */
+
+function updatePlayer(){
+
+    player.style.left = playerX + "px";
+
+}
+
+/* TECLADO PC */
+
+document.addEventListener("keydown", function(e){
+
+    if(!gameStarted) return;
+
+    if(e.key === "ArrowLeft"){
+
+        playerX -= 50;
+
+    }
+
+    if(e.key === "ArrowRight"){
+
+        playerX += 50;
+
+    }
+
+    if(playerX < 0){
+        playerX = 0;
+    }
+
+    if(playerX > window.innerWidth - player.offsetWidth){
+        playerX = window.innerWidth - player.offsetWidth;
+    }
+
+    updatePlayer();
+
+});
+
+/* TOUCH CELULAR */
+
+document.addEventListener("touchmove",(e)=>{
+
+    let touchX = e.touches[0].clientX;
+
+    playerX = touchX - (player.offsetWidth / 2);
+
+    if(playerX < 0){
+        playerX = 0;
+    }
+
+    if(playerX > window.innerWidth - player.offsetWidth){
+        playerX = window.innerWidth - player.offsetWidth;
+    }
+
+    updatePlayer();
+
+});
+
+/* MENSAGEM */
+
+function showMessage(){
+
+    const random =
+    messages[Math.floor(Math.random()*messages.length)];
+
+    message.innerHTML = random;
+
+    message.style.opacity = 1;
+
+    setTimeout(()=>{
+
+        message.style.opacity = 0;
+
+    },1700);
+
+}
+
+/* CORAÇÕES */
+
+function createHeart(){
+
+    if(!gameStarted) return;
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+    Math.random() * (window.innerWidth - 60) + "px";
+
+    heart.style.animationDuration =
+    3 + Math.random() * 2 + "s";
+
+    game.appendChild(heart);
+
+    const fall = setInterval(()=>{
+
+        const heartRect = heart.getBoundingClientRect();
+        const playerRect = player.getBoundingClientRect();
+
+        if(
+
+            heartRect.bottom >= playerRect.top &&
+            heartRect.left < playerRect.right &&
+            heartRect.right > playerRect.left
+
+        ){
+
+            heart.remove();
+
+            clearInterval(fall);
+
+            score++;
+
+            scoreText.innerHTML = score;
+
+            showMessage();
+
+            if(score >= 20){
+
+                finalScreen.style.display = "flex";
+
+            }
+
+        }
+
+    },20);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+        clearInterval(fall);
+
+    },6000);
+
+}
+
+setInterval(createHeart,700);
+
+/* FLORES */
+
+function createFlower(){
+
+    const flower = document.createElement("div");
+
+    flower.classList.add("flower");
+
+    const flowers = ["🌸","🌷","🌹","💮","💕"];
+
+    flower.innerHTML =
+    flowers[Math.floor(Math.random()*flowers.length)];
+
+    flower.style.left =
+    Math.random() * window.innerWidth + "px";
+
+    flower.style.animationDuration =
+    5 + Math.random() * 5 + "s";
+
+    game.appendChild(flower);
+
+    setTimeout(()=>{
+
+        flower.remove();
+
+    },10000);
+
+}
+
+setInterval(createFlower,500);
+
+</script>
+
+</body>
+</html>
